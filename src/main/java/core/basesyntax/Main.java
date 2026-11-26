@@ -1,3 +1,4 @@
+
 package core.basesyntax;
 
 import core.basesyntax.model.FruitTransaction;
@@ -23,10 +24,15 @@ import java.util.List;
 import java.util.Map;
 
 public class Main {
+    private static final String INPUT_FILE_PATH =
+            "src/main/resources/reportToRead.csv";
+    private static final String OUTPUT_FILE_PATH =
+            "src/main/resources/finalReport.csv";
+
     public static void main(String[] args) {
         final FileReader fileReader = new FileReaderImpl();
         final List<String> inputReport =
-                fileReader.read("src/main/resources/reportToRead.csv");
+                fileReader.read(INPUT_FILE_PATH);
 
         final DataConverter dataConverter = new DataConverterImpl();
         final List<FruitTransaction> transactions =
@@ -56,7 +62,6 @@ public class Main {
         final String resultingReport = reportGenerator.getReport();
 
         final FileWriter fileWriter = new FileWriterImpl();
-        fileWriter.write(resultingReport,
-                "src/main/resources/finalReport.csv");
+        fileWriter.write(resultingReport, OUTPUT_FILE_PATH);
     }
 }
