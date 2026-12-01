@@ -33,14 +33,23 @@ public class FruitTransaction {
     }
 
     public void setFruit(String fruit) {
+        if (fruit == null || fruit.isBlank()) {
+            throw new IllegalArgumentException("Fruit  cannot be null and blank");
+        }
         this.fruit = fruit;
     }
 
     public void setOperation(Operation operation) {
+        if (operation == null) {
+            throw new IllegalArgumentException("Operation cannot be null");
+        }
         this.operation = operation;
     }
 
     public void setQuantity(int quantity) {
+        if (quantity < 0) {
+            throw new IllegalArgumentException("Quantity cannot be negative");
+        }
         this.quantity = quantity;
     }
 

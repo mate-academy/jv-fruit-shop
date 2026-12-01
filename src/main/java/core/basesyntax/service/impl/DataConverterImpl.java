@@ -8,9 +8,17 @@ import java.util.stream.Collectors;
 public class DataConverterImpl implements DataConverter {
     @Override
     public List<FruitTransaction> convertToTransaction(List<String> input) {
+        if (input == null) {
+            throw new IllegalArgumentException("Input cannot be null");
+        }
         List<FruitTransaction> transactions = input.stream()
                 .skip(1)
-                .map(s -> s.split(","))
+                .map(s -> {
+                    if (s == null) {
+                        throw new IllegalArgumentException("CSV line cannot be null");
+                    }
+                    return s.split(",", -1);
+                })
                 .map(n -> {
                             if (n.length != 3) {
                                 throw new IllegalArgumentException("Invalid CSV line");

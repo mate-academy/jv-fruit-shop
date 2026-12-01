@@ -8,6 +8,9 @@ public class ReportGeneratorImpl implements ReportGenerator {
     private final Storage storage;
 
     public ReportGeneratorImpl(Storage storage) {
+        if (storage == null) {
+            throw new IllegalArgumentException("Storage cannot be null");
+        }
         this.storage = storage;
     }
 
