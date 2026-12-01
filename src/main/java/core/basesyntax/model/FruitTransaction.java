@@ -6,10 +6,18 @@ public class FruitTransaction {
     private int quantity;
 
     public FruitTransaction(Operation operation, String fruit, int quantity) {
+        if (operation == null) {
+            throw new IllegalArgumentException("Operation cannot be null");
+        }
         this.operation = operation;
+        if (fruit == null || fruit.isBlank()) {
+            throw new IllegalArgumentException("Fruit  cannot be null and blank");
+        }
         this.fruit = fruit;
+        if (quantity < 0) {
+            throw new IllegalArgumentException("Quantity cannot be negative");
+        }
         this.quantity = quantity;
-
     }
 
     public int getQuantity() {
