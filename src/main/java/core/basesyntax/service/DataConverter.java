@@ -1,4 +1,4 @@
-package core.basesyntax.converter;
+package core.basesyntax.service;
 
 import core.basesyntax.model.FruitTransactional;
 import java.util.List;

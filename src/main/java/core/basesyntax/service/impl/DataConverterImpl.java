@@ -1,7 +1,8 @@
-package core.basesyntax.converter;
+package core.basesyntax.service.impl;
 
 import core.basesyntax.model.FruitTransactional;
 import core.basesyntax.model.FruitTransactional.Operation;
+import core.basesyntax.service.DataConverter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;

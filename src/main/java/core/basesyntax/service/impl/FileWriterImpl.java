@@ -1,6 +1,6 @@
-package core.basesyntax.service.files.impl;
+package core.basesyntax.service.impl;
 
-import core.basesyntax.service.files.Writing;
+import core.basesyntax.service.Writing;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;

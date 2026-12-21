@@ -1,11 +1,13 @@
-package core.basesyntax.service.handler;
+package core.basesyntax.strategy;
 
+import core.basesyntax.db.Storage;
 import core.basesyntax.model.FruitTransactional;
-import core.basesyntax.storage.Storage;
 
 public class BalanceOperation implements OperationHandler {
+
     @Override
     public void handle(FruitTransactional transactional) {
-        Storage.FRUITS.merge(transactional.getFruit(), transactional.getQuantity(), Integer::sum);
+        validate(transactional);
+        Storage.setQuantity(transactional.getFruit(), transactional.getQuantity());
     }
 }

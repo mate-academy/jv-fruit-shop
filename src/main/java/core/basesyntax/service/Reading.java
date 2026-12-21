@@ -1,4 +1,4 @@
-package core.basesyntax.service.files;
+package core.basesyntax.service;
 
 import java.util.List;
 

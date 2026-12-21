@@ -1,8 +1,9 @@
-package core.basesyntax.service;
+package core.basesyntax.service.impl;
 
 import core.basesyntax.model.FruitTransactional;
 import core.basesyntax.model.FruitTransactional.Operation;
-import core.basesyntax.service.handler.OperationHandler;
+import core.basesyntax.service.ShopService;
+import core.basesyntax.strategy.OperationHandler;
 import java.util.List;
 import java.util.Map;
 

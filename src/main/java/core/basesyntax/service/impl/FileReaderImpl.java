@@ -1,6 +1,6 @@
-package core.basesyntax.service.files.impl;
+package core.basesyntax.service.impl;
 
-import core.basesyntax.service.files.Reading;
+import core.basesyntax.service.Reading;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.List;
