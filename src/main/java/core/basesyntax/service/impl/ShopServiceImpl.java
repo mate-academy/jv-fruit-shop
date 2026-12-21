@@ -11,11 +11,33 @@ public class ShopServiceImpl implements ShopService {
     private final Map<Operation, OperationHandler> handlers;
 
     public ShopServiceImpl(Map<Operation, OperationHandler> handlers) {
+        if (handlers == null) {
+            throw new RuntimeException("Handlers map can't be null");
+        }
         this.handlers = handlers;
     }
 
     @Override
     public void process(List<FruitTransactional> transactional) {
-        transactional.forEach(t -> handlers.get(t.getOperation()).handle(t));
+        if (transactional == null) {
+            throw new RuntimeException("Transaction list can't be null");
+        }
+        transactional.forEach(t -> {
+            if (t == null) {
+                throw new RuntimeException("Transaction can't be null");
+            }
+            if (t.getQuantity() < 0) {
+                throw new RuntimeException("Quantity can't be negative");
+            }
+            if (t.getOperation() == null) {
+                throw new RuntimeException("Operation can't be null");
+            }
+            OperationHandler handler = handlers.get(t.getOperation());
+            if (handler == null) {
+                throw new RuntimeException(
+                        "Handler not found for operation: " + t.getOperation());
+            }
+            handler.handle(t);
+        });
     }
 }

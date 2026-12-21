@@ -12,6 +12,9 @@ public class DataConverterImpl implements DataConverter {
 
     @Override
     public List<FruitTransactional> convertToTransaction(List<String> data) {
+        if (data == null) {
+            throw new RuntimeException("Data can't be null");
+        }
         return data.stream()
                 .skip(1)
                 .map(d -> d.split(","))
@@ -21,6 +24,9 @@ public class DataConverterImpl implements DataConverter {
 
     @Override
     public String convertToString(Map<String, Integer> data) {
+        if (data == null) {
+            throw new RuntimeException("Fruits map can't be null");
+        }
         return data.entrySet().stream()
                 .map(e -> e.getKey() + "," + e.getValue())
                 .collect(Collectors.joining(System.lineSeparator(),

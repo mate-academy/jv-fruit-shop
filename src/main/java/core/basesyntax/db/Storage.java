@@ -7,6 +7,9 @@ public class Storage {
     private static final Map<String, Integer> FRUITS = new HashMap<>();
 
     public static int getQuantity(String fruit) {
+        if (fruit == null) {
+            throw new RuntimeException("Fruit can't be null");
+        }
         return FRUITS.getOrDefault(fruit, 0);
     }
 
